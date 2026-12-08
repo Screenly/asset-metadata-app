@@ -8,6 +8,7 @@ import {
   getTags,
   setupBranding,
   setupErrorHandling,
+  setupSentry,
   signalReady,
 } from '@screenly/edge-apps'
 import { renderDisplay, startClock } from './live'
@@ -62,6 +63,7 @@ async function render(): Promise<void> {
 }
 
 export default async function init(): Promise<void> {
+  setupSentry('asset-metadata-app')
   setupErrorHandling()
 
   try {
