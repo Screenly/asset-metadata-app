@@ -1,6 +1,8 @@
 import { describe, test, expect, afterEach, mock } from 'bun:test'
-import * as edgeApps from '@screenly/edge-apps'
+// Import the test helpers first: they install the DOM globals that
+// panic-overlay (loaded by '@screenly/edge-apps') needs at import time.
 import { setupScreenlyMock, resetScreenlyMock } from '@screenly/edge-apps/test'
+import * as edgeApps from '@screenly/edge-apps'
 
 const setupSentry = mock(() => {})
 
