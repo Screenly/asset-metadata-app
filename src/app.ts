@@ -1,4 +1,5 @@
 import {
+  getSetting,
   escapeHtml,
   getFormattedCoordinates,
   getHostname,
@@ -8,6 +9,7 @@ import {
   getTags,
   setupBranding,
   setupErrorHandling,
+  setupSentry,
   signalReady,
 } from '@screenly/edge-apps'
 import { renderDisplay, startClock } from './live'
@@ -62,6 +64,11 @@ async function render(): Promise<void> {
 }
 
 export default async function init(): Promise<void> {
+  // The manifest documents enable_analytics as the switch for Sentry, and
+  // setupSentry() in @screenly/edge-apps doesn't read it yet.
+  if (getSetting<string>('enable_analytics') !== 'false') {
+    setupSentry('asset-metadata-app')
+  }
   setupErrorHandling()
 
   try {
